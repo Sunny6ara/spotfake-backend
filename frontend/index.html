@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>SpotFake Detector</title>
+</head>
+<body>
+
+<h1>🚨 SpotFake Detector</h1>
+
+<textarea id="msg" placeholder="Paste message"></textarea>
+<br><br>
+<button onclick="checkFake()">Check</button>
+
+<h2 id="result"></h2>
+
+<script>
+const API = "http://localhost:5000";
+
+async function checkFake() {
+  const msg = document.getElementById("msg").value;
+
+  const res = await fetch(API + "/check", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({ message: msg })
+  });
+
+  const data = await res.json();
+  document.getElementById("result").innerText = data.result;
+}
+</script>
+
+</body>
+</html>
